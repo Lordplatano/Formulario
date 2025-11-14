@@ -3,85 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formulario de Reserva - Casa Rural</title>
+<title>Formulario Completo - Casa Rural</title>
 <style>
-  body {font-family: Arial, sans-serif; background: #f6faf5; margin:0; padding:0; display:flex; justify-content:center; align-items:center; min-height:100vh;}
-  .form-container {background:white; padding:30px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.1); width:100%; max-width:480px;}
-  h2 {margin-top:0; color:#2b9348;}
-  label {display:block; margin-top:15px; font-weight:600; color:#333;}
-  input, select, textarea {width:100%; padding:12px; margin-top:6px; border-radius:8px; border:1px solid #ccc;}
-  button {margin-top:20px; width:100%; padding:14px; background:#2b9348; color:white; font-weight:700; border:none; border-radius:10px; cursor:pointer;}
-  button:hover {background:#1f7a3a;}
-  .note {font-size:13px; color:#555; margin-top:6px;}
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #e0f2f1, #f1f8e9);
+    margin:0;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+  }
+  .form-container {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.15);
+    width:100%;
+    max-width:650px;
+    overflow-y:auto;
+    max-height:95vh;
+    border-top: 6px solid #2b9348;
+  }
+  h2 {
+    margin-top:0;
+    color:#2b9348;
+    text-align:center;
+    font-size:26px;
+    letter-spacing:1px;
+  }
+  label {
+    display:block;
+    margin-top:12px;
+    font-weight:600;
+    color:#333;
+  }
+  input, select, textarea {
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    transition: border-color 0.3s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color:#2b9348;
+    outline:none;
+    box-shadow:0 0 6px rgba(43,147,72,0.3);
+  }
+  textarea {resize:vertical;}
+  button {
+    margin-top:20px;
+    width:100%;
+    padding:16px;
+    background:#2b9348;
+    color:white;
+    font-weight:700;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  button:hover {
+    background:#1f7a3a;
+    transform:translateY(-2px);
+  }
+  .note {
+    font-size:13px;
+    color:#555;
+    margin-top:6px;
+    text-align:center;
+  }
+  .section-title {
+    margin-top:25px;
+    font-size:17px;
+    font-weight:700;
+    color:#1b5e20;
+    border-bottom:2px solid #ccc;
+    padding-bottom:6px;
+  }
 </style>
 </head>
 <body>
   <div class="form-container">
-    <h2>Reserva tu estancia</h2>
-    <form id="bookingForm" data-endpoint="https://formspree.io/f/xwpavrog">
-      <label for="name">Nombre completo</label>
-      <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+    <h2>Formulario Completo - Casa Rural</h2>
+    <form id="fullForm" data-endpoint="https://formspree.io/f/xwpavrog">
 
-      <label for="email">Correo electrónico</label>
-      <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+      <div class="section-title">Parte 1 – Información Básica</div>
+      <label>Nombre de la casa rural</label><input type="text" name="casa_nombre" required>
+      <label>Logo o imagen representativa (URL o descripción)</label><input type="text" name="casa_logo">
+      <label>Eslogan o frase corta</label><input type="text" name="casa_eslogan">
+      <label>Descripción breve para Hero (1-2 líneas)</label><textarea name="casa_hero" rows="2"></textarea>
+      <label>Descripción larga “Sobre nosotros”</label><textarea name="casa_sobre" rows="4"></textarea>
 
-      <label for="checkin">Fecha de llegada</label>
-      <input type="date" id="checkin" name="checkin" required>
+      <div class="section-title">Parte 2 – Estilo y Diseño</div>
+      <label>Estilo visual preferido</label><input type="text" name="estilo_visual">
+      <label>Paleta de colores principal y secundaria</label><input type="text" name="paleta_colores">
+      <label>Tipografía deseada</label><input type="text" name="tipografia">
+      <label>Estilo de botones y llamadas a la acción</label><input type="text" name="botones_estilo">
+      <label>Animaciones y efectos</label><input type="text" name="animaciones">
 
-      <label for="checkout">Fecha de salida</label>
-      <input type="date" id="checkout" name="checkout" required>
+      <div class="section-title">Parte 3 – Contenido de la Casa</div>
+      <label>Capacidad máxima (personas)</label><input type="number" name="capacidad">
+      <label>Número de habitaciones</label><input type="number" name="habitaciones">
+      <label>Número de baños</label><input type="number" name="banos">
+      <label>Servicios principales</label><textarea name="servicios" rows="3"></textarea>
+      <label>Extras opcionales</label><textarea name="extras" rows="3"></textarea>
 
-      <label for="guests">Número de huéspedes</label>
-      <select id="guests" name="guests">
-        <option>2</option>
-        <option>3</option>
-        <option>4</option>
-        <option>5</option>
-        <option>6</option>
-        <option>7</option>
-        <option>8</option>
-      </select>
+      <div class="section-title">Parte 4 – Galería de Fotos</div>
+      <label>Número de fotos a mostrar</label><input type="number" name="num_fotos">
+      <label>URLs de las fotos</label><textarea name="urls_fotos" rows="3"></textarea>
+      <label>Tipo de galería</label><input type="text" name="tipo_galeria">
 
-      <label for="message">Mensaje adicional</label>
-      <textarea id="message" name="message" rows="4" placeholder="Petición especial, alergias, etc."></textarea>
+      <div class="section-title">Parte 5 – Tarifas y Reservas</div>
+      <label>Tarifas</label><textarea name="tarifas" rows="2"></textarea>
+      <label>Fechas de check-in y check-out preferidas</label><textarea name="fechas" rows="2"></textarea>
+      <label>Formulario de reservas</label><input type="text" name="formulario_reserva">
+      <label>Opciones de pago aceptadas</label><input type="text" name="pagos">
 
-      <button type="submit">Enviar reserva</button>
-      <div class="note">Pago seguro · Cancelación flexible</div>
+      <div class="section-title">Parte 6 – Opiniones y Reseñas</div>
+      <label>Número de reseñas a mostrar</label><input type="number" name="num_resenas">
+      <label>Texto de reseñas</label><textarea name="text_resenas" rows="3"></textarea>
+
+      <div class="section-title">Parte 7 – Ubicación</div>
+      <label>Dirección exacta o aproximada</label><input type="text" name="direccion">
+      <label>Mapa embebido (Sí / No)</label><input type="text" name="mapa">
+      <label>Texto de descripción de la zona / entorno</label><textarea name="descripcion_zona" rows="3"></textarea>
+
+      <div class="section-title">Parte 8 – Contacto y Redes</div>
+      <label>Teléfono de contacto</label><input type="text" name="telefono">
+      <label>Correo electrónico</label><input type="email" name="email_contacto">
+      <label>Redes sociales a mostrar</label><input type="text" name="redes_sociales">
+      <label>Horario de atención</label><input type="text" name="horario">
+
+      <div class="section-title">Parte 9 – Secciones</div>
+      <label>Secciones que quieres incluir</label><input type="text" name="secciones">
+
+      <div class="section-title">Parte 10 – Otros Detalles Avanzados</div>
+      <label>Idiomas</label><input type="text" name="idiomas">
+      <label>SEO básico (títulos, meta description)</label><input type="text" name="seo">
+      <label>Favicon / iconos especiales</label><input type="text" name="favicon">
+      <label>Efectos extra</label><input type="text" name="efectos_extra">
+      <label>Hosting / plataforma final</label><input type="text" name="hosting">
+      <label>Preferencias de código</label><input type="text" name="codigo">
+      <label>Web responsive (Sí / No)</label><input type="text" name="responsive">
+      <label>Optimización de velocidad y SEO básico (Sí / No)</label><input type="text" name="optimizacion">
+
+      <button type="submit">Enviar Formulario Completo</button>
+      <div class="note">Todos los datos serán enviados de forma segura</div>
     </form>
   </div>
 
 <script>
-  document.getElementById('bookingForm').addEventListener('submit', function(e){
+document.getElementById('fullForm').addEventListener('submit', function(e){
     e.preventDefault();
     const form = e.target;
     const endpoint = form.dataset.endpoint;
     const data = new FormData(form);
 
     fetch(endpoint, {method:'POST', body:data, headers:{'Accept':'application/json'}})
-      .then(response => {
+    .then(response => {
         if(response.ok){
-          alert('Formulario enviado correctamente. Te responderemos pronto.');
-          form.reset();
+            alert('Formulario enviado correctamente. Te responderemos pronto.');
+            form.reset();
         } else {
-          alert('Error al enviar. Comprueba tu endpoint.');
+            alert('Error al enviar. Comprueba tu endpoint.');
         }
-      })
-      .catch(()=>alert('Error de red.'));
-  });
+    })
+    .catch(()=>alert('Error de red.'));
+});
 </script>
 </body>
 </html>
-
-<!--
-Preguntas ultra completas para generar la web perfecta:
-Parte 1: Nombre, logo, eslogan, descripción breve y larga.
-Parte 2: Estilo visual, paleta de colores, tipografía, botones, animaciones.
-Parte 3: Capacidad, habitaciones, baños, servicios, extras.
-Parte 4: Número y URLs de fotos, tipo de galería.
-Parte 5: Tarifas, fechas, opciones de pago, formulario.
-Parte 6: Opiniones, número de reseñas, textos.
-Parte 7: Dirección, mapa, descripción zona.
-Parte 8: Teléfono, email, redes sociales, horario.
-Parte 9: Secciones: Hero, Servicios, Galería, Tarifas, Opiniones, Ubicación, Contacto, Blog, Footer.
-Parte 10: Idiomas, SEO, favicon, efectos extra, hosting, framework, responsive, optimización.
--->
