@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de Reserva - Casa Rural</title>
+<style>
+  body {font-family: Arial, sans-serif; background: #f6faf5; margin:0; padding:0; display:flex; justify-content:center; align-items:center; min-height:100vh;}
+  .form-container {background:white; padding:30px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.1); width:100%; max-width:480px;}
+  h2 {margin-top:0; color:#2b9348;}
+  label {display:block; margin-top:15px; font-weight:600; color:#333;}
+  input, select, textarea {width:100%; padding:12px; margin-top:6px; border-radius:8px; border:1px solid #ccc;}
+  button {margin-top:20px; width:100%; padding:14px; background:#2b9348; color:white; font-weight:700; border:none; border-radius:10px; cursor:pointer;}
+  button:hover {background:#1f7a3a;}
+  .note {font-size:13px; color:#555; margin-top:6px;}
+</style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Reserva tu estancia</h2>
+    <form id="bookingForm" data-endpoint="https://formspree.io/f/xwpavrog">
+      <label for="name">Nombre completo</label>
+      <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+
+      <label for="checkin">Fecha de llegada</label>
+      <input type="date" id="checkin" name="checkin" required>
+
+      <label for="checkout">Fecha de salida</label>
+      <input type="date" id="checkout" name="checkout" required>
+
+      <label for="guests">Número de huéspedes</label>
+      <select id="guests" name="guests">
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6</option>
+        <option>7</option>
+        <option>8</option>
+      </select>
+
+      <label for="message">Mensaje adicional</label>
+      <textarea id="message" name="message" rows="4" placeholder="Petición especial, alergias, etc."></textarea>
+
+      <button type="submit">Enviar reserva</button>
+      <div class="note">Pago seguro · Cancelación flexible</div>
+    </form>
+  </div>
+
+<script>
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = e.target;
+    const endpoint = form.dataset.endpoint;
+    const data = new FormData(form);
+
+    fetch(endpoint, {method:'POST', body:data, headers:{'Accept':'application/json'}})
+      .then(response => {
+        if(response.ok){
+          alert('Formulario enviado correctamente. Te responderemos pronto.');
+          form.reset();
+        } else {
+          alert('Error al enviar. Comprueba tu endpoint.');
+        }
+      })
+      .catch(()=>alert('Error de red.'));
+  });
+</script>
+</body>
+</html>
+
+<!--
+Preguntas ultra completas para generar la web perfecta:
+Parte 1: Nombre, logo, eslogan, descripción breve y larga.
+Parte 2: Estilo visual, paleta de colores, tipografía, botones, animaciones.
+Parte 3: Capacidad, habitaciones, baños, servicios, extras.
+Parte 4: Número y URLs de fotos, tipo de galería.
+Parte 5: Tarifas, fechas, opciones de pago, formulario.
+Parte 6: Opiniones, número de reseñas, textos.
+Parte 7: Dirección, mapa, descripción zona.
+Parte 8: Teléfono, email, redes sociales, horario.
+Parte 9: Secciones: Hero, Servicios, Galería, Tarifas, Opiniones, Ubicación, Contacto, Blog, Footer.
+Parte 10: Idiomas, SEO, favicon, efectos extra, hosting, framework, responsive, optimización.
+-->
